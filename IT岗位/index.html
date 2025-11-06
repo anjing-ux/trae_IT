@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT岗位求职记录系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f0f2f5;
+            background-image: 
+                radial-gradient(#e0e7ff 1px, transparent 1px),
+                radial-gradient(#e0e7ff 1px, transparent 1px);
+            background-size: 50px 50px;
+            background-position: 0 0, 25px 25px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #4a6fa5 0%, #5b7ab0 100%);
+            color: white;
+            padding: 25px 0;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(74, 111, 165, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.7;
+        }
+        
+        h1 {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            position: relative;
+        }
+        
+        .student-info {
+            text-align: center;
+            font-size: 14px;
+            opacity: 0.9;
+            position: relative;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .tab-button {
+            padding: 12px 30px;
+            background: none;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            color: #666;
+            position: relative;
+            transition: color 0.3s;
+        }
+        
+        .tab-button.active {
+            color: #4a6fa5;
+            font-weight: 500;
+        }
+        
+        .tab-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #4a6fa5;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .form-section {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .form-section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group.full-width {
+            flex: 1 1 100%;
+        }
+        
+        label {
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        input, select, textarea {
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background-color: white;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #4a6fa5;
+            box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.1);
+            transform: translateY(-1px);
+        }
+        
+        input::placeholder, textarea::placeholder {
+            color: #a0aec0;
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #4a6fa5 0%, #5b7ab0 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(74, 111, 165, 0.1);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #3a5a85 0%, #4b6aa0 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 12px rgba(74, 111, 165, 0.2);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        .search-section {
+            background-color: white;
+            padding: 20px 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+        
+        .job-list {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+        
+        .job-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr 100px 120px 100px;
+            background-color: #f8f9fa;
+            padding: 15px 20px;
+            font-weight: 600;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .job-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr 100px 120px 100px;
+            padding: 15px 20px;
+            border-bottom: 1px solid #f0f0f0;
+            align-items: center;
+            transition: background-color 0.2s;
+        }
+        
+        .job-item:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .job-details {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .company-name {
+            font-weight: 500;
+            color: #4a6fa5;
+        }
+        
+        .job-title {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-edit, .btn-delete {
+            padding: 6px 14px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+        
+        .btn-edit {
+            background-color: #ffc107;
+            color: #333;
+            box-shadow: 0 2px 4px rgba(255, 193, 7, 0.2);
+        }
+        
+        .btn-edit:hover {
+            background-color: #e0a800;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(255, 193, 7, 0.3);
+        }
+        
+        .btn-delete {
+            background-color: #dc3545;
+            color: white;
+            box-shadow: 0 2px 4px rgba(220, 53, 69, 0.2);
+        }
+        
+        .btn-delete:hover {
+            background-color: #c82333;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(220, 53, 69, 0.3);
+        }
+        
+        /* 数据统计样式 */
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 16px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 32px rgba(0,0,0,0.12);
+        }
+        
+        .stat-icon {
+            font-size: 32px;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background-color: rgba(74, 111, 165, 0.1);
+        }
+        
+        .stat-content {
+            flex: 1;
+        }
+        
+        .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 4px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #718096;
+            font-weight: 500;
+        }
+        
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 13px;
+            font-weight: 500;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: all 0.2s ease;
+        }
+        
+        .status-badge:hover {
+            transform: scale(1.05);
+        }
+        
+        .status-badge.pending {
+            background-color: #e3f2fd;
+            color: #1976d2;
+        }
+        
+        .status-badge.applied {
+            background-color: #e8f5e9;
+            color: #388e3c;
+        }
+        
+        .status-badge.interview {
+            background-color: #fff3e0;
+            color: #f57c00;
+        }
+        
+        .status-badge.rejected {
+            background-color: #ffebee;
+            color: #d32f2f;
+        }
+        
+        .status-badge.offered {
+            background-color: #f3e5f5;
+            color: #7b1fa2;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        /* Toast消息样式 */
+        .toast {
+            position: fixed;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 15px 25px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            z-index: 2000;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            max-width: 90%;
+            word-wrap: break-word;
+            text-align: center;
+        }
+        
+        .toast-success {
+            background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+        }
+        
+        .toast-error {
+            background: linear-gradient(135deg, #f44336 0%, #da190b 100%);
+        }
+        
+        .toast-info {
+            background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+        }
+        
+        .toast-visible {
+            bottom: 30px;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            position: relative;
+            animation: modalSlideIn 0.3s ease-out;
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            gap: 8px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        
+        .page-btn {
+            padding: 10px 16px;
+            border: 2px solid #e2e8f0;
+            background-color: white;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .page-btn:hover:not(:disabled) {
+            background-color: #f8f9fa;
+            border-color: #4a6fa5;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+        }
+        
+        .page-btn.active {
+            background: linear-gradient(135deg, #4a6fa5 0%, #5b7ab0 100%);
+            color: white;
+            border-color: #4a6fa5;
+            box-shadow: 0 4px 8px rgba(74, 111, 165, 0.2);
+        }
+        
+        .page-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+            }
+            
+            .job-header, .job-item {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            .job-header {
+                display: none;
+            }
+            
+            .job-item {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>IT岗位求职记录系统</h1>
+            <div class="student-info">2305-2 20234240 王贵省</div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <!-- 数据统计卡片 -->
+        <div class="stats-section">
+            <div class="stat-card" id="total-jobs">
+                <div class="stat-icon">📋</div>
+                <div class="stat-content">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">总申请数</div>
+                </div>
+            </div>
+            <div class="stat-card" id="pending-jobs">
+                <div class="stat-icon">⏳</div>
+                <div class="stat-content">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">待申请</div>
+                </div>
+            </div>
+            <div class="stat-card" id="interview-jobs">
+                <div class="stat-icon">💼</div>
+                <div class="stat-content">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">面试中</div>
+                </div>
+            </div>
+            <div class="stat-card" id="offer-jobs">
+                <div class="stat-icon">✅</div>
+                <div class="stat-content">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">已录用</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab-button active" data-tab="add-job" onclick="switchTab('add-job', event)">添加岗位</button>
+            <button class="tab-button" data-tab="job-list" onclick="switchTab('job-list', event)">岗位列表</button>
+        </div>
+        
+        <!-- 导出按钮（仅在岗位列表标签显示） -->
+        <button id="export-btn" class="submit-btn" style="display: none; margin-bottom: 20px;" onclick="exportJobsToCSV()">
+            <i class="fa fa-download"></i> 导出数据
+        </button>
+        <!-- 添加岗位表单 -->
+        <div id="add-job" class="tab-content active">
+            <div class="form-section">
+                <h2>添加新岗位</h2>
+                <form id="job-form" onsubmit="submitJob(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="company_name">企业名称 *</label>
+                            <input type="text" id="company_name" name="company_name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="job_title">岗位名称 *</label>
+                            <input type="text" id="job_title" name="job_title" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="salary">薪资</label>
+                            <input type="text" id="salary" name="salary">
+                        </div>
+                        <div class="form-group">
+                            <label for="location">工作地点</label>
+                            <input type="text" id="location" name="location">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="post_date">发布日期</label>
+                            <input type="date" id="post_date" name="post_date">
+                        </div>
+                        <div class="form-group">
+                            <label for="status">申请状态</label>
+                            <select id="status" name="status">
+                                <option value="待申请">待申请</option>
+                                <option value="已申请">已申请</option>
+                                <option value="面试中">面试中</option>
+                                <option value="已拒绝">已拒绝</option>
+                                <option value="已录用">已录用</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label for="requirements">岗位要求</label>
+                        <textarea id="requirements" name="requirements"></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="application_link">申请链接</label>
+                            <input type="url" id="application_link" name="application_link">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label for="notes">备注</label>
+                        <textarea id="notes" name="notes"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">保存岗位</button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- 岗位列表 -->
+        <div id="job-list" class="tab-content">
+            <div class="search-section">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="search-company">企业名称</label>
+                        <input type="text" id="search-company" placeholder="搜索企业">
+                    </div>
+                    <div class="form-group">
+                        <label for="search-title">岗位名称</label>
+                        <input type="text" id="search-title" placeholder="搜索岗位">
+                    </div>
+                    <div class="form-group">
+                        <label for="search-status">申请状态</label>
+                        <select id="search-status">
+                            <option value="">全部状态</option>
+                            <option value="待申请">待申请</option>
+                            <option value="已申请">已申请</option>
+                            <option value="面试中">面试中</option>
+                            <option value="已拒绝">已拒绝</option>
+                            <option value="已录用">已录用</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="align-self: flex-end;">
+                        <button class="submit-btn" onclick="searchJobs()">搜索</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="job-list">
+                <div class="job-header">
+                    <div>岗位信息</div>
+                    <div>薪资</div>
+                    <div>地点</div>
+                    <div>状态</div>
+                    <div>操作</div>
+                </div>
+                <div id="jobs-container">
+                    <!-- 岗位列表将通过JavaScript动态生成 -->
+                </div>
+            </div>
+            
+            <div class="pagination" id="pagination">
+                <!-- 分页按钮将通过JavaScript动态生成 -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- 编辑岗位模态框 -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">编辑岗位信息</h3>
+                <button class="close-btn" onclick="closeEditModal()">&times;</button>
+            </div>
+            <form id="edit-form" onsubmit="updateJob(event)">
+                <input type="hidden" id="edit-id">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-company_name">企业名称 *</label>
+                        <input type="text" id="edit-company_name" name="company_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-job_title">岗位名称 *</label>
+                        <input type="text" id="edit-job_title" name="job_title" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-salary">薪资</label>
+                        <input type="text" id="edit-salary" name="salary">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-location">工作地点</label>
+                        <input type="text" id="edit-location" name="location">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-post_date">发布日期</label>
+                        <input type="date" id="edit-post_date" name="post_date">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-status">申请状态</label>
+                        <select id="edit-status" name="status">
+                            <option value="待申请">待申请</option>
+                            <option value="已申请">已申请</option>
+                            <option value="面试中">面试中</option>
+                            <option value="已拒绝">已拒绝</option>
+                            <option value="已录用">已录用</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="edit-requirements">岗位要求</label>
+                    <textarea id="edit-requirements" name="requirements"></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-application_link">申请链接</label>
+                        <input type="url" id="edit-application_link" name="application_link">
+                    </div>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="edit-notes">备注</label>
+                    <textarea id="edit-notes" name="notes"></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">更新岗位</button>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        // Toast消息函数
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.add('toast-visible');
+            }, 10);
+            
+            setTimeout(() => {
+                toast.classList.remove('toast-visible');
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 300);
+            }, 3000);
+        }
+        
+        // 更新统计数据
+        function updateStatistics() {
+            const totalJobs = currentJobs.length;
+            const pendingJobs = currentJobs.filter(job => job.status === '待申请').length;
+            const interviewJobs = currentJobs.filter(job => job.status === '面试中').length;
+            const offerJobs = currentJobs.filter(job => job.status === '已录用').length;
+            
+            document.getElementById('total-jobs').querySelector('.stat-number').textContent = totalJobs;
+            document.getElementById('pending-jobs').querySelector('.stat-number').textContent = pendingJobs;
+            document.getElementById('interview-jobs').querySelector('.stat-number').textContent = interviewJobs;
+            document.getElementById('offer-jobs').querySelector('.stat-number').textContent = offerJobs;
+        }
+        
+        // 当前页码
+        let currentPage = 1;
+        const itemsPerPage = 10;
+        let allJobs = [];
+        let currentJobs = [];
+        
+        // 切换标签页
+        function switchTab(tabId, event) {
+            // 隐藏所有标签内容
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // 移除所有标签按钮的活跃状态
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // 显示选中的标签内容
+            document.getElementById(tabId).classList.add('active');
+            
+            // 设置选中的标签按钮为活跃状态（如果有event参数）
+            if (event && event.target) {
+                event.target.classList.add('active');
+            } else {
+                // 如果没有event参数，根据tabId找到对应的按钮并设置为活跃状态
+                document.querySelector(`.tab-button[data-tab="${tabId}"]`).classList.add('active');
+            }
+            
+            // 如果切换到岗位列表，加载岗位数据
+            if (tabId === 'job-list') {
+                loadJobs();
+                document.getElementById('export-btn').style.display = 'block';
+            } else {
+                document.getElementById('export-btn').style.display = 'none';
+            }
+        }
+        
+        // 提交新岗位
+        async function submitJob(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const jobData = Object.fromEntries(formData.entries());
+            
+            // 表单验证
+            if (!jobData.company_name || !jobData.job_title) {
+                showToast('请填写公司名称和岗位名称', 'error');
+                return;
+            }
+            
+            try {
+                const response = await fetch('http://localhost:5000/api/jobs', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(jobData)
+                });
+                
+                if (response.ok) {
+                    showToast('岗位添加成功！');
+                    event.target.reset();
+                    // 切换到岗位列表
+                    switchTab('job-list');
+                } else {
+                    showToast('添加失败，请重试', 'error');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showToast('添加失败，请确保后端服务已启动', 'error');
+            }
+        }
+        
+        // 加载岗位列表
+        async function loadJobs() {
+            try {
+                const response = await fetch('http://localhost:5000/api/jobs');
+                if (response.ok) {
+                    allJobs = await response.json();
+                    currentJobs = allJobs;
+                    renderJobs();
+                    renderPagination();
+                    // 更新统计数据
+                    updateStatistics();
+                } else {
+                    showToast('加载岗位失败，请确保后端服务已启动', 'error');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showToast('加载失败，请确保后端服务已启动', 'error');
+            }
+        }
+        
+        // 搜索岗位
+        async function searchJobs() {
+            const company = document.getElementById('search-company').value;
+            const title = document.getElementById('search-title').value;
+            const status = document.getElementById('search-status').value;
+            
+            try {
+                let url = 'http://localhost:5000/api/jobs?';
+                const params = [];
+                
+                if (company) params.push(`company=${encodeURIComponent(company)}`);
+                if (title) params.push(`job_title=${encodeURIComponent(title)}`);
+                if (status) params.push(`status=${encodeURIComponent(status)}`);
+                
+                url += params.join('&');
+                
+                const response = await fetch(url);
+                if (response.ok) {
+                    currentJobs = await response.json();
+                    currentPage = 1;
+                    renderJobs();
+                    renderPagination();
+                    // 更新统计数据
+                    updateStatistics();
+                    showToast(`找到 ${currentJobs.length} 个岗位`, 'info');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showToast('搜索失败', 'error');
+            }
+        }
+        
+        // 渲染岗位列表
+        function renderJobs() {
+            const container = document.getElementById('jobs-container');
+            container.innerHTML = '';
+            
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const paginatedJobs = currentJobs.slice(startIndex, endIndex);
+            
+            if (paginatedJobs.length === 0) {
+                container.innerHTML = '<div class="no-data">暂无岗位数据</div>';
+                return;
+            }
+            
+            paginatedJobs.forEach((job, i) => {
+                const jobItem = document.createElement('div');
+                jobItem.className = 'job-item';
+                
+                // 设置动画效果
+                jobItem.style.opacity = '0';
+                jobItem.style.transform = 'translateY(10px)';
+                jobItem.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                
+                // 动画延迟
+                const delay = (i * 50) % 300;
+                setTimeout(() => {
+                    jobItem.style.opacity = '1';
+                    jobItem.style.transform = 'translateY(0)';
+                }, delay);
+                
+                let statusClass = '';
+                if (job.status === '待申请') statusClass = 'pending';
+                else if (job.status === '面试中') statusClass = 'interview';
+                else if (job.status === '已录用') statusClass = 'offered';
+                else if (job.status === '已拒绝') statusClass = 'rejected';
+                
+                jobItem.innerHTML = `
+                    <div class="job-details">
+                        <div class="company-name">${job.company_name}</div>
+                        <div class="job-title">${job.job_title}</div>
+                        <div style="font-size: 12px; color: #999;">${job.post_date || '未设置日期'}</div>
+                    </div>
+                    <div>${job.salary || '-'}</div>
+                    <div>${job.location || '-'}</div>
+                    <div>
+                        <span class="status-badge ${statusClass}">${job.status}</span>
+                    </div>
+                    <div class="actions">
+                        <button class="btn-edit" onclick="editJob(${job.id})"><i class="fa fa-pencil"></i> 编辑</button>
+                        <button class="btn-delete" onclick="deleteJob(${job.id})"><i class="fa fa-trash"></i> 删除</button>
+                    </div>
+                `;
+                
+                container.appendChild(jobItem);
+            });
+        }
+        
+        // 渲染分页
+        function renderPagination() {
+            const pagination = document.getElementById('pagination');
+            pagination.innerHTML = '';
+            
+            const totalPages = Math.ceil(currentJobs.length / itemsPerPage);
+            
+            // 上一页按钮
+            const prevBtn = document.createElement('button');
+            prevBtn.className = 'page-btn';
+            prevBtn.textContent = '上一页';
+            prevBtn.disabled = currentPage === 1;
+            prevBtn.onclick = () => {
+                if (currentPage > 1) {
+                    currentPage--;
+                    renderJobs();
+                    renderPagination();
+                }
+            };
+            pagination.appendChild(prevBtn);
+            
+            // 页码按钮
+            const maxVisiblePages = 5;
+            let startPage = Math.max(1, currentPage - Math.floor(maxVisiblePages / 2));
+            let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+            
+            if (endPage - startPage + 1 < maxVisiblePages) {
+                startPage = Math.max(1, endPage - maxVisiblePages + 1);
+            }
+            
+            for (let i = startPage; i <= endPage; i++) {
+                const pageBtn = document.createElement('button');
+                pageBtn.className = `page-btn ${i === currentPage ? 'active' : ''}`;
+                pageBtn.textContent = i;
+                pageBtn.onclick = () => {
+                    currentPage = i;
+                    renderJobs();
+                    renderPagination();
+                };
+                pagination.appendChild(pageBtn);
+            }
+            
+            // 下一页按钮
+            const nextBtn = document.createElement('button');
+            nextBtn.className = 'page-btn';
+            nextBtn.textContent = '下一页';
+            nextBtn.disabled = currentPage === totalPages;
+            nextBtn.onclick = () => {
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    renderJobs();
+                    renderPagination();
+                }
+            };
+            pagination.appendChild(nextBtn);
+        }
+        
+        // 编辑岗位
+        async function editJob(jobId) {
+            try {
+                const response = await fetch(`http://localhost:5000/api/jobs/${jobId}`);
+                if (response.ok) {
+                    const job = await response.json();
+                    
+                    // 填充表单数据
+                    document.getElementById('edit-id').value = job.id;
+                    document.getElementById('edit-company_name').value = job.company_name;
+                    document.getElementById('edit-job_title').value = job.job_title;
+                    document.getElementById('edit-salary').value = job.salary || '';
+                    document.getElementById('edit-location').value = job.location || '';
+                    document.getElementById('edit-post_date').value = job.post_date || '';
+                    document.getElementById('edit-status').value = job.status;
+                    document.getElementById('edit-requirements').value = job.requirements || '';
+                    document.getElementById('edit-application_link').value = job.application_link || '';
+                    document.getElementById('edit-notes').value = job.notes || '';
+                    
+                    // 显示模态框
+                    document.getElementById('edit-modal').style.display = 'flex';
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('加载岗位信息失败');
+            }
+        }
+        
+        // 点击模态框外部关闭模态框
+        window.onclick = function(event) {
+            const modal = document.getElementById('edit-modal');
+            if (event.target === modal) {
+                closeEditModal();
+            }
+        }
+        
+        // 导出岗位数据为CSV
+        function exportJobsToCSV() {
+            // 准备CSV内容
+            let csvContent = '"企业名称","岗位名称","薪资","工作地点","发布日期","申请状态","岗位要求","申请链接","备注"\n';
+            
+            currentJobs.forEach(job => {
+                const row = [
+                    `"${job.company_name || ''}"`,
+                    `"${job.job_title || ''}"`,
+                    `"${job.salary || ''}"`,
+                    `"${job.location || ''}"`,
+                    `"${job.post_date || ''}"`,
+                    `"${job.status || ''}"`,
+                    `"${job.requirements || ''}"`,
+                    `"${job.application_link || ''}"`,
+                    `"${job.notes || ''}"`
+                ].join(',');
+                
+                csvContent += row + '\n';
+            });
+            
+            // 创建Blob对象
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            
+            // 创建下载链接
+            const link = document.createElement('a');
+            const date = new Date().toISOString().slice(0, 10);
+            link.setAttribute('href', url);
+            link.setAttribute('download', `IT岗位记录_${date}.csv`);
+            link.style.visibility = 'hidden';
+            
+            // 添加到DOM并触发下载
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            showToast('数据导出成功！', 'success');
+        }
+        
+        // 关闭编辑模态框
+        function closeEditModal() {
+            document.getElementById('edit-modal').style.display = 'none';
+        }
+        
+        // 更新岗位
+        async function updateJob(event) {
+            event.preventDefault();
+            
+            const jobId = document.getElementById('edit-id').value;
+            const formData = new FormData(event.target);
+            const jobData = Object.fromEntries(formData.entries());
+            
+            // 表单验证
+            if (!jobData.company_name || !jobData.job_title) {
+                showToast('请填写公司名称和岗位名称', 'error');
+                return;
+            }
+            
+            // 删除id字段，因为不需要更新id
+            delete jobData['id'];
+            
+            try {
+                const response = await fetch(`http://localhost:5000/api/jobs/${jobId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(jobData)
+                });
+                
+                if (response.ok) {
+                    showToast('岗位更新成功！');
+                    closeEditModal();
+                    loadJobs(); // 重新加载岗位列表
+                } else {
+                    showToast('更新失败，请重试', 'error');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showToast('更新失败，请确保后端服务已启动', 'error');
+            }
+        }
+        
+        // 删除岗位
+        async function deleteJob(jobId) {
+            if (confirm('确定要删除这个岗位吗？此操作不可撤销。')) {
+                try {
+                    const response = await fetch(`http://localhost:5000/api/jobs/${jobId}`, {
+                        method: 'DELETE'
+                    });
+                    
+                    if (response.ok) {
+                        showToast('岗位删除成功！');
+                        loadJobs(); // 重新加载岗位列表
+                    } else {
+                        showToast('删除失败，请重试', 'error');
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    showToast('删除失败，请确保后端服务已启动', 'error');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
